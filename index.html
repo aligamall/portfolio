@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ali Gamal Atalla portfolio</title>
-<meta name="description" content="Ali Gamal Atalla, DevOps and full-stack engineer in Riyadh. An omnichannel CRM in production and a multi-tenant workshop ERP in development.">
+<meta name="claude:search" content="Interactive portfolio of Ali Gamal Atalla, a DevOps and full-stack engineer in Riyadh. Visitors run a simulated production deploy, break its health check to watch the automatic rollback, swipe between two project cards (an omnichannel CRM and a multi-tenant workshop ERP) and flip each card to see its architecture. A dark single page with an orange accent, a full gallery of real product screens with demo data, and counting figures; also called a developer portfolio or project showcase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
@@ -142,7 +142,7 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
 .face.back { transform: rotateY(180deg); }
 .ghost { position: absolute; inset-inline-end: 26px; bottom: -46px; font-family: var(--display); font-weight: 800; font-size: 260px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #232C40; pointer-events: none; user-select: none; }
 .face > *:not(.ghost) { position: relative; }
-.front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px; align-items: center; }
+.front-grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 44px; align-items: center; }
 .copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); }
 .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; }
@@ -165,37 +165,49 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
 .turn svg { transition: transform .5s; }
 .turn:hover svg { transform: rotate(180deg); }
 
-/* Product illustrations */
+/* Screenshots */
 .visual { min-width: 0; }
-.mock { border: 1px solid var(--line); border-radius: 16px; background: #0C1019; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); transform: rotate(1.2deg); }
-.mock-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.mock-bar span { width: 10px; height: 10px; border-radius: 50%; background: #2C364B; }
+.shot { display: block; width: 100%; padding: 0; cursor: zoom-in; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0C1019; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); transition: transform .3s, border-color .3s; }
+.shot:hover { transform: translateY(-4px) scale(1.01); border-color: var(--accent); }
+.shot img { display: block; width: 100%; height: auto; transition: opacity .25s; }
+.shot img.swap { opacity: 0; }
+.mock-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.mock-bar span { width: 9px; height: 9px; border-radius: 50%; background: #2C364B; }
 .mock-bar span:first-child { background: var(--accent); }
 .mock-bar b { font-weight: 400; margin-inline-start: 8px; }
-.cap { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 14px; text-align: end; }
-.inbox { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); min-height: 300px; }
-.threads { list-style: none; margin: 0; padding: 10px; display: flex; flex-direction: column; gap: 6px; border-inline-end: 1px solid var(--line); }
-.threads li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; min-width: 0; }
-.threads li.on { background: var(--raised); }
-.threads div { min-width: 0; }
-.threads b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
-.threads small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ch { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: #0C1019; }
-.ch.wa { background: var(--pass); } .ch.ig { background: #F28BD0; } .ch.ms { background: #7FB2FF; }
-.chat { display: flex; flex-direction: column; gap: 10px; padding: 16px 14px; justify-content: center; }
-.chat p { font-size: 13.5px; line-height: 1.4; max-width: 88%; }
-.chat .in { align-self: flex-start; background: var(--raised); padding: 9px 12px; border-radius: 14px 14px 14px 4px; }
-.chat .out { align-self: flex-end; background: var(--accent); color: #17100C; padding: 9px 12px; border-radius: 14px 14px 4px 14px; font-weight: 500; }
-.chat .sys { align-self: center; font-family: var(--mono); font-size: 11.5px; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 4px 11px; }
-.chat .sys.won { color: var(--pass); border-color: rgba(74, 222, 156, .5); }
-.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 14px 12px 6px; min-height: 236px; }
-.board > div { background: #111725; border-radius: 10px; padding: 9px 8px; display: flex; flex-direction: column; gap: 7px; }
-.board h4 { margin: 0; font-family: var(--mono); font-weight: 500; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.jc { font-family: var(--mono); font-size: 11.5px; background: var(--raised); border: 1px solid var(--line); border-radius: 7px; padding: 8px 7px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.jc.hot { border-color: var(--accent); color: var(--ink); background: var(--accent-dim); box-shadow: 0 0 22px rgba(255, 106, 61, .3); opacity: 0; }
-.jc.hot.h2 { opacity: 1; }
-.odoo { margin: 6px 12px 14px; font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px dashed var(--line); border-radius: 9px; padding: 9px 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.odoo b { color: var(--pass); font-weight: 500; }
+.thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.thumbs button { padding: 0; cursor: pointer; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #0C1019; opacity: .55; transition: opacity .2s, border-color .2s, transform .2s; }
+.thumbs button:hover { opacity: 1; transform: translateY(-2px); }
+.thumbs button.on { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.thumbs img { display: block; width: 100%; height: auto; }
+.cap { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 12px; text-align: end; }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(5, 7, 12, .92); cursor: zoom-out; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 110px); width: auto; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 40px 120px #000; }
+.lightbox p { font-family: var(--mono); font-size: 13px; color: var(--soft); margin-top: 14px; text-align: center; }
+.lightbox button { position: absolute; top: 18px; inset-inline-end: 18px; }
+
+/* Latest + every screen */
+.latest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 36px; border-top: 1px solid var(--line); }
+.latest > div { padding: 26px 30px 0; border-inline-start: 1px solid var(--line); }
+.latest > div:first-child { padding-inline-start: 0; border-inline-start: 0; }
+.latest h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 12px; }
+.latest ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; color: var(--soft); font-size: 14.5px; }
+.latest li { position: relative; padding-inline-start: 24px; }
+.latest li::before { content: ""; position: absolute; inset-inline-start: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 10px rgba(74, 222, 156, .7); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 22px; }
+.grid[hidden] { display: none; }
+.tile { padding: 0; cursor: zoom-in; text-align: start; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0C1019; transition: transform .2s, border-color .2s; min-width: 0; }
+.tile:hover { transform: translateY(-4px); border-color: var(--accent); }
+.tile img { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: contain; background: #0C1019; }
+.tile span { display: flex; gap: 10px; align-items: baseline; padding: 9px 12px 11px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--soft); line-height: 1.35; }
+.tile i { font-style: normal; font-family: var(--mono); font-size: 11.5px; color: var(--accent); }
+.lightbox .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; cursor: pointer; }
+.lightbox .nav:hover { border-color: var(--accent); }
+.lightbox .nav[hidden] { display: none; }
+.lightbox #lb-prev { left: 16px; }
+.lightbox #lb-next { right: 16px; }
+.lightbox .frame { max-width: min(1280px, calc(100vw - 150px)); cursor: default; }
 
 /* Architecture (card back) */
 .back-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 24px; }
@@ -247,24 +259,9 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
   .ticker div { animation: slide 38s linear infinite; }
   .ticker:hover div { animation-play-state: paused; }
   .lane:not(:last-child)::after { animation: flow 1.6s linear infinite; }
-  .chat .b1 { animation: say1 11s infinite; } .chat .b2 { animation: say2 11s infinite; }
-  .chat .b3 { animation: say3 11s infinite; } .chat .b4 { animation: say4 11s infinite; }
-  .jc.hot.h1 { animation: hot1 9s infinite; } .jc.hot.h2 { animation: hot2 9s infinite; }
-  .jc.hot.h3 { animation: hot3 9s infinite; } .jc.hot.h4 { animation: hot4 9s infinite; }
-  .odoo b { animation: hot4 9s infinite; }
-  .mock { animation: float 7s ease-in-out infinite; }
 }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 156, .6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(74, 222, 156, 0); } }
 @keyframes slide { to { transform: translateX(-50%); } }
-@keyframes float { 50% { transform: rotate(.4deg) translateY(-8px); } }
-@keyframes say1 { 0% { opacity: 0; transform: translateY(8px); } 4%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes say2 { 0%, 16% { opacity: 0; transform: translateY(8px); } 20%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes say3 { 0%, 34% { opacity: 0; transform: translateY(8px); } 38%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes say4 { 0%, 54% { opacity: 0; transform: translateY(8px); } 58%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes hot1 { 0%, 21% { opacity: 1; } 25%, 100% { opacity: 0; } }
-@keyframes hot2 { 0%, 23% { opacity: 0; } 27%, 46% { opacity: 1; } 50%, 100% { opacity: 0; } }
-@keyframes hot3 { 0%, 48% { opacity: 0; } 52%, 71% { opacity: 1; } 75%, 100% { opacity: 0; } }
-@keyframes hot4 { 0%, 73% { opacity: 0; } 77%, 96% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes flow { from { background-position: 100% 0, 0 0; } to { background-position: -100% 0, 0 0; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -287,6 +284,11 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
   .lanes { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .lane:not(:last-child)::after { inset-inline-end: auto; inset-inline-start: 6px; top: auto; bottom: -27px; transform: rotate(90deg); }
   .ops { grid-template-columns: minmax(0, 1fr); }
+  .latest { grid-template-columns: minmax(0, 1fr); }
+  .latest > div { padding-inline-start: 0; border-inline-start: 0; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lightbox .frame { max-width: 100%; }
+  .lightbox .nav { top: auto; bottom: 14px; transform: none; }
   .ops > div { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid var(--line); padding-bottom: 26px; }
   .ops > div:first-child { border-top: 0; }
   .path { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-inline-start: 30px; }
@@ -304,11 +306,6 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
   .now { grid-template-columns: minmax(0, 1fr); min-height: 150px; }
   .now .n { grid-row: auto; font-size: 44px; }
   .ticker div { font-size: 18px; gap: 28px; }
-  .inbox { grid-template-columns: minmax(0, 1fr); }
-  .threads { border-inline-end: 0; border-bottom: 1px solid var(--line); flex-direction: row; overflow: hidden; }
-  .threads li { flex: none; }
-  .threads small { display: none; }
-  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -318,6 +315,7 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
   <span class="mark">AG<i>.</i></span>
   <nav aria-label="Sections">
     <a href="#work">Work</a>
+    <a href="#screens">Screens</a>
     <a href="#operations">Operations</a>
     <a href="#background">Background</a>
     <a href="#contact">Contact</a>
@@ -366,10 +364,10 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
 
 <div class="wrap">
   <div class="band">
-    <div><b><span data-count="959">959</span></b><span>commits on main</span></div>
-    <div><b><span data-count="184">184</span></b><span>pull requests</span></div>
-    <div><b><span data-count="131">131</span></b><span>database migrations</span></div>
-    <div><b><span data-count="420">420</span><sup>+</sup></b><span>automated test files</span></div>
+    <div><b><span data-count="1123">1123</span></b><span>commits on main</span></div>
+    <div><b><span data-count="219">219</span></b><span>pull requests</span></div>
+    <div><b><span data-count="144">144</span></b><span>database migrations</span></div>
+    <div><b><span data-count="480">480</span><sup>+</sup></b><span>automated test files</span></div>
   </div>
   <p class="note">Two codebases, one engineer, since October 2026</p>
 </div>
@@ -413,26 +411,15 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
                   <li>Workflows that reply and route, a leads pipeline, campaigns and a call centre</li>
                   <li>Messages encrypted at rest; no inbound message is lost if processing fails</li>
                 </ul>
-                <p class="mini"><span><b>549</b>commits</span><span><b>96</b>merged PRs</span><span><b>91%</b>coverage floor</span></p>
+                <p class="mini"><span><b>599</b>commits</span><span><b>105</b>merged PRs</span><span><b>91%</b>coverage floor</span></p>
               </div>
-              <div class="visual">
-                <div class="mock" aria-hidden="true">
-                  <div class="mock-bar"><span></span><span></span><span></span><b>Shared inbox</b></div>
-                  <div class="inbox">
-                    <ul class="threads">
-                      <li class="on"><i class="ch wa">WA</i><div><b>Khalid</b><small>Is my car ready?</small></div></li>
-                      <li><i class="ch ig">IG</i><div><b>Sara</b><small>Price for a full service?</small></div></li>
-                      <li><i class="ch ms">MS</i><div><b>Omar</b><small>Booking for Sunday</small></div></li>
-                    </ul>
-                    <div class="chat">
-                      <p class="in b1">Is my car ready?</p>
-                      <p class="sys b2">Workflow · routed to Service</p>
-                      <p class="out b3">Yes, it is ready. Pickup is open until 9 pm.</p>
-                      <p class="sys won b4">Lead moved to Booked</p>
-                    </div>
-                  </div>
-                </div>
-                <p class="cap">Illustration with sample data, not a screenshot</p>
+              <div class="visual" data-shots>
+                <button class="shot" type="button" aria-label="Open this screen larger">
+                  <span class="mock-bar"><span></span><span></span><span></span><b data-shot-title>Dashboard</b></span>
+                  <img src="shots/crm-01-dashboard.webp" alt="Dashboard" width="1440" height="900">
+                </button>
+                <div class="thumbs"><button type="button" class="on" data-src="shots/crm-01-dashboard.webp" data-title="Dashboard" aria-label="Show: Dashboard"><img src="shots/crm-01-dashboard.webp" alt="" width="1440" height="900" loading="lazy"></button><button type="button" data-src="shots/crm-05-leads-board.webp" data-title="Leads board" aria-label="Show: Leads board"><img src="shots/crm-05-leads-board.webp" alt="" width="1440" height="900" loading="lazy"></button><button type="button" data-src="shots/crm-16-softphone.webp" data-title="Softphone during a call" aria-label="Show: Softphone during a call"><img src="shots/crm-16-softphone.webp" alt="" width="1440" height="900" loading="lazy"></button><button type="button" data-src="shots/crm-22-arabic.webp" data-title="Arabic, right to left" aria-label="Show: Arabic, right to left"><img src="shots/crm-22-arabic.webp" alt="" width="1440" height="900" loading="lazy"></button></div>
+                <p class="cap">Real screens, demo data only. All 22 screens are further down.</p>
               </div>
             </div>
             <div class="face-foot">
@@ -458,12 +445,12 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
                 <div class="node"><b>Background worker</b><small>Sending, imports, scheduled jobs</small></div>
               </div>
               <div class="lane"><p>Data</p>
-                <div class="node"><b>PostgreSQL 16</b><small>Internal network only, 62 migrations</small></div>
+                <div class="node"><b>PostgreSQL 16</b><small>Internal network only, 66 migrations</small></div>
                 <div class="node"><b>Redis</b><small>Job queue and short-lived state</small></div>
                 <div class="node ext"><b>Off-site backups</b><small>Encrypted nightly, restore tested</small></div>
               </div>
             </div>
-            <p class="arch-note">Signed webhook verification, role-based access with per-user permissions, rate limiting, strict CSP and an audit log. 220+ automated test files run on every pull request.</p>
+            <p class="arch-note">Signed webhook verification, role-based access with per-user permissions, rate limiting, strict CSP and an audit log. 240+ automated test files run on every pull request.</p>
           </div>
         </div>
       </article>
@@ -482,20 +469,15 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
                   <li>Each tenant in its own database schema and role, proven by tests</li>
                   <li>Accounting and ZATCA e-invoicing in Odoo 19, reached by one isolated worker</li>
                 </ul>
-                <p class="mini"><span><b>410</b>commits</span><span><b>88</b>pull requests</span><span><b>69</b>migrations</span></p>
+                <p class="mini"><span><b>524</b>commits</span><span><b>114</b>pull requests</span><span><b>78</b>migrations</span></p>
               </div>
-              <div class="visual">
-                <div class="mock" aria-hidden="true">
-                  <div class="mock-bar"><span></span><span></span><span></span><b>Job cards</b></div>
-                  <div class="board">
-                    <div><h4>Intake</h4><p class="jc">WIP-00044</p><p class="jc hot h1">WIP-00042</p></div>
-                    <div><h4>In work</h4><p class="jc">WIP-00039</p><p class="jc hot h2">WIP-00042</p></div>
-                    <div><h4>Quality</h4><p class="jc hot h3">WIP-00042</p></div>
-                    <div><h4>Ready</h4><p class="jc">WIP-00035</p><p class="jc hot h4">WIP-00042</p></div>
-                  </div>
-                  <p class="odoo"><span>Draft invoice to Odoo</span><b>posted ✓</b></p>
-                </div>
-                <p class="cap">Illustration with sample data, not a screenshot</p>
+              <div class="visual" data-shots>
+                <button class="shot" type="button" aria-label="Open this screen larger">
+                  <span class="mock-bar"><span></span><span></span><span></span><b data-shot-title>Command centre</b></span>
+                  <img src="shots/erp-01-command-centre.webp" alt="Command centre" width="1440" height="900">
+                </button>
+                <div class="thumbs"><button type="button" class="on" data-src="shots/erp-01-command-centre.webp" data-title="Command centre" aria-label="Show: Command centre"><img src="shots/erp-01-command-centre.webp" alt="" width="1440" height="900" loading="lazy"></button><button type="button" data-src="shots/erp-03-job-card.webp" data-title="A job card" aria-label="Show: A job card"><img src="shots/erp-03-job-card.webp" alt="" width="1280" height="800" loading="lazy"></button><button type="button" data-src="shots/erp-05-estimates.webp" data-title="Estimate versions" aria-label="Show: Estimate versions"><img src="shots/erp-05-estimates.webp" alt="" width="1440" height="900" loading="lazy"></button><button type="button" data-src="shots/erp-26-report-wip.webp" data-title="Report: work in progress" aria-label="Show: Report: work in progress"><img src="shots/erp-26-report-wip.webp" alt="" width="1440" height="900" loading="lazy"></button></div>
+                <p class="cap">Real screens from the development build, fake data only. All 29 are further down.</p>
               </div>
             </div>
             <div class="face-foot">
@@ -525,13 +507,61 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
                 <div class="node"><b>Integrations worker</b><small>Two-way sync with the CRM</small></div>
               </div>
             </div>
-            <p class="arch-note">An architecture test fails the build when one module reaches into another module's tables. Outbound traffic leaves through allow-listed gateways only. 200+ automated test files.</p>
+            <p class="arch-note">An architecture test fails the build when one module reaches into another module's tables. Outbound traffic leaves through allow-listed gateways only. 240+ automated test files.</p>
           </div>
         </div>
       </article>
 
     </div>
     <p class="swipe-hint">Swipe, use the arrows, or press ← → to change project.</p>
+  </div>
+</section>
+
+<section id="latest">
+  <div class="wrap">
+    <p class="tag">Latest</p>
+    <h2>Shipped in the last two weeks</h2>
+    <div class="latest">
+      <div>
+        <h3>Business Chat</h3>
+        <ul>
+          <li>After a good rating, the customer gets a Google review request</li>
+          <li>Note cards on the lead timeline, with edit and delete</li>
+          <li>Edit the customer's details from inside the conversation</li>
+          <li>Six more merged pull requests since mid-December, now 105</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Workshop ERP</h3>
+        <ul>
+          <li>Photos and files attached to job cards</li>
+          <li>A new command centre for the workshop floor</li>
+          <li>Reports: work in progress, time per stage, technician productivity, clock log</li>
+          <li>Printed invoice layout in Arabic and English</li>
+          <li>Stock costing engine, with stock entries posted to Odoo</li>
+          <li>Master data export and import by Excel</li>
+          <li>Parts cycle: item requests, suppliers and supplier bill details</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="work-head">
+      <div>
+        <p class="tag">Every screen</p>
+        <h2>The products, screen by screen</h2>
+      </div>
+      <div class="picker" role="tablist" aria-label="Product screens">
+        <button class="tab" role="tab" type="button" aria-selected="true" data-set="crm">Business Chat · 22</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-set="erp">Workshop ERP · 29</button>
+      </div>
+    </div>
+    <p class="swipe-hint">Real screens with demo data only. Click any screen to open it, then use the arrows.</p>
+    <div class="grid" data-grid="crm"><button class="tile" type="button" data-i="0" data-src="shots/crm-01-dashboard.webp" data-title="Dashboard"><img src="shots/crm-01-dashboard.webp" alt="Dashboard" width="1440" height="900" loading="lazy"><span><i>01</i>Dashboard</span></button><button class="tile" type="button" data-i="1" data-src="shots/crm-02-inbox.webp" data-title="Shared inbox"><img src="shots/crm-02-inbox.webp" alt="Shared inbox" width="1440" height="900" loading="lazy"><span><i>02</i>Shared inbox</span></button><button class="tile" type="button" data-i="2" data-src="shots/crm-03-inbox-filters.webp" data-title="Inbox filters and sorting"><img src="shots/crm-03-inbox-filters.webp" alt="Inbox filters and sorting" width="319" height="199" loading="lazy"><span><i>03</i>Inbox filters and sorting</span></button><button class="tile" type="button" data-i="3" data-src="shots/crm-04-edit-customer.webp" data-title="Edit the customer from a conversation"><img src="shots/crm-04-edit-customer.webp" alt="Edit the customer from a conversation" width="1440" height="900" loading="lazy"><span><i>04</i>Edit the customer from a conversation</span></button><button class="tile" type="button" data-i="4" data-src="shots/crm-05-leads-board.webp" data-title="Leads board"><img src="shots/crm-05-leads-board.webp" alt="Leads board" width="1440" height="900" loading="lazy"><span><i>05</i>Leads board</span></button><button class="tile" type="button" data-i="5" data-src="shots/crm-06-lead-card.webp" data-title="Lead card"><img src="shots/crm-06-lead-card.webp" alt="Lead card" width="1440" height="900" loading="lazy"><span><i>06</i>Lead card</span></button><button class="tile" type="button" data-i="6" data-src="shots/crm-07-lead-stages.webp" data-title="Lead stages header"><img src="shots/crm-07-lead-stages.webp" alt="Lead stages header" width="1440" height="390" loading="lazy"><span><i>07</i>Lead stages header</span></button><button class="tile" type="button" data-i="7" data-src="shots/crm-08-lead-timeline.webp" data-title="Lead timeline with media"><img src="shots/crm-08-lead-timeline.webp" alt="Lead timeline with media" width="1440" height="900" loading="lazy"><span><i>08</i>Lead timeline with media</span></button><button class="tile" type="button" data-i="8" data-src="shots/crm-09-lead-notes.webp" data-title="Lead note cards"><img src="shots/crm-09-lead-notes.webp" alt="Lead note cards" width="618" height="338" loading="lazy"><span><i>09</i>Lead note cards</span></button><button class="tile" type="button" data-i="9" data-src="shots/crm-10-lead-management.webp" data-title="Won and lost leads"><img src="shots/crm-10-lead-management.webp" alt="Won and lost leads" width="1440" height="900" loading="lazy"><span><i>10</i>Won and lost leads</span></button><button class="tile" type="button" data-i="10" data-src="shots/crm-11-reason-dialog.webp" data-title="Won or lost reason"><img src="shots/crm-11-reason-dialog.webp" alt="Won or lost reason" width="588" height="370" loading="lazy"><span><i>11</i>Won or lost reason</span></button><button class="tile" type="button" data-i="11" data-src="shots/crm-12-pipeline-settings.webp" data-title="Pipeline settings"><img src="shots/crm-12-pipeline-settings.webp" alt="Pipeline settings" width="1440" height="900" loading="lazy"><span><i>12</i>Pipeline settings</span></button><button class="tile" type="button" data-i="12" data-src="shots/crm-13-appointments.webp" data-title="Appointments on the board"><img src="shots/crm-13-appointments.webp" alt="Appointments on the board" width="280" height="175" loading="lazy"><span><i>13</i>Appointments on the board</span></button><button class="tile" type="button" data-i="13" data-src="shots/crm-14-team-owners.webp" data-title="Teams and first-reply ownership"><img src="shots/crm-14-team-owners.webp" alt="Teams and first-reply ownership" width="1440" height="900" loading="lazy"><span><i>14</i>Teams and first-reply ownership</span></button><button class="tile" type="button" data-i="14" data-src="shots/crm-15-call-centre.webp" data-title="Call centre"><img src="shots/crm-15-call-centre.webp" alt="Call centre" width="1440" height="810" loading="lazy"><span><i>15</i>Call centre</span></button><button class="tile" type="button" data-i="15" data-src="shots/crm-16-softphone.webp" data-title="Softphone during a call"><img src="shots/crm-16-softphone.webp" alt="Softphone during a call" width="1440" height="900" loading="lazy"><span><i>16</i>Softphone during a call</span></button><button class="tile" type="button" data-i="16" data-src="shots/crm-17-call-recording.webp" data-title="Call recording on the timeline"><img src="shots/crm-17-call-recording.webp" alt="Call recording on the timeline" width="1440" height="900" loading="lazy"><span><i>17</i>Call recording on the timeline</span></button><button class="tile" type="button" data-i="17" data-src="shots/crm-18-customers.webp" data-title="Customers list"><img src="shots/crm-18-customers.webp" alt="Customers list" width="1440" height="900" loading="lazy"><span><i>18</i>Customers list</span></button><button class="tile" type="button" data-i="18" data-src="shots/crm-19-customer-import.webp" data-title="Customer import, dry run"><img src="shots/crm-19-customer-import.webp" alt="Customer import, dry run" width="588" height="367" loading="lazy"><span><i>19</i>Customer import, dry run</span></button><button class="tile" type="button" data-i="19" data-src="shots/crm-20-google-review.webp" data-title="Rating to Google review"><img src="shots/crm-20-google-review.webp" alt="Rating to Google review" width="1136" height="218" loading="lazy"><span><i>20</i>Rating to Google review</span></button><button class="tile" type="button" data-i="20" data-src="shots/crm-21-wallpaper.webp" data-title="Wallpaper themes"><img src="shots/crm-21-wallpaper.webp" alt="Wallpaper themes" width="1440" height="900" loading="lazy"><span><i>21</i>Wallpaper themes</span></button><button class="tile" type="button" data-i="21" data-src="shots/crm-22-arabic.webp" data-title="Arabic, right to left"><img src="shots/crm-22-arabic.webp" alt="Arabic, right to left" width="1440" height="900" loading="lazy"><span><i>22</i>Arabic, right to left</span></button></div>
+    <div class="grid" data-grid="erp" hidden><button class="tile" type="button" data-i="0" data-src="shots/erp-01-command-centre.webp" data-title="Command centre"><img src="shots/erp-01-command-centre.webp" alt="Command centre" width="1440" height="900" loading="lazy"><span><i>01</i>Command centre</span></button><button class="tile" type="button" data-i="1" data-src="shots/erp-02-job-cards.webp" data-title="Job cards list"><img src="shots/erp-02-job-cards.webp" alt="Job cards list" width="1280" height="800" loading="lazy"><span><i>02</i>Job cards list</span></button><button class="tile" type="button" data-i="2" data-src="shots/erp-03-job-card.webp" data-title="A job card"><img src="shots/erp-03-job-card.webp" alt="A job card" width="1280" height="800" loading="lazy"><span><i>03</i>A job card</span></button><button class="tile" type="button" data-i="3" data-src="shots/erp-04-labour-line.webp" data-title="Add a labour line"><img src="shots/erp-04-labour-line.webp" alt="Add a labour line" width="1280" height="800" loading="lazy"><span><i>04</i>Add a labour line</span></button><button class="tile" type="button" data-i="4" data-src="shots/erp-05-estimates.webp" data-title="Estimate versions"><img src="shots/erp-05-estimates.webp" alt="Estimate versions" width="1440" height="900" loading="lazy"><span><i>05</i>Estimate versions</span></button><button class="tile" type="button" data-i="5" data-src="shots/erp-06-estimate-approve.webp" data-title="Approve an estimate"><img src="shots/erp-06-estimate-approve.webp" alt="Approve an estimate" width="1440" height="900" loading="lazy"><span><i>06</i>Approve an estimate</span></button><button class="tile" type="button" data-i="6" data-src="shots/erp-07-attachments.webp" data-title="Job card attachments"><img src="shots/erp-07-attachments.webp" alt="Job card attachments" width="1440" height="900" loading="lazy"><span><i>07</i>Job card attachments</span></button><button class="tile" type="button" data-i="7" data-src="shots/erp-08-stock.webp" data-title="Stock list"><img src="shots/erp-08-stock.webp" alt="Stock list" width="1440" height="900" loading="lazy"><span><i>08</i>Stock list</span></button><button class="tile" type="button" data-i="8" data-src="shots/erp-09-stock-movements.webp" data-title="Stock item movements"><img src="shots/erp-09-stock-movements.webp" alt="Stock item movements" width="1440" height="900" loading="lazy"><span><i>09</i>Stock item movements</span></button><button class="tile" type="button" data-i="9" data-src="shots/erp-10-parts-import.webp" data-title="Parts import preview"><img src="shots/erp-10-parts-import.webp" alt="Parts import preview" width="1440" height="900" loading="lazy"><span><i>10</i>Parts import preview</span></button><button class="tile" type="button" data-i="10" data-src="shots/erp-11-purchase-orders.webp" data-title="Purchase orders"><img src="shots/erp-11-purchase-orders.webp" alt="Purchase orders" width="1440" height="900" loading="lazy"><span><i>11</i>Purchase orders</span></button><button class="tile" type="button" data-i="11" data-src="shots/erp-12-purchase-order.webp" data-title="A purchase order"><img src="shots/erp-12-purchase-order.webp" alt="A purchase order" width="1440" height="900" loading="lazy"><span><i>12</i>A purchase order</span></button><button class="tile" type="button" data-i="12" data-src="shots/erp-13-stock-adjustment.webp" data-title="Stock adjustment"><img src="shots/erp-13-stock-adjustment.webp" alt="Stock adjustment" width="1280" height="800" loading="lazy"><span><i>13</i>Stock adjustment</span></button><button class="tile" type="button" data-i="13" data-src="shots/erp-14-my-work.webp" data-title="Technician: my work"><img src="shots/erp-14-my-work.webp" alt="Technician: my work" width="1440" height="900" loading="lazy"><span><i>14</i>Technician: my work</span></button><button class="tile" type="button" data-i="14" data-src="shots/erp-15-controller.webp" data-title="Workshop controller"><img src="shots/erp-15-controller.webp" alt="Workshop controller" width="1440" height="900" loading="lazy"><span><i>15</i>Workshop controller</span></button><button class="tile" type="button" data-i="15" data-src="shots/erp-16-pin-sign-in.webp" data-title="Technician PIN sign-in"><img src="shots/erp-16-pin-sign-in.webp" alt="Technician PIN sign-in" width="1280" height="800" loading="lazy"><span><i>16</i>Technician PIN sign-in</span></button><button class="tile" type="button" data-i="16" data-src="shots/erp-17-permissions.webp" data-title="Per-person permissions"><img src="shots/erp-17-permissions.webp" alt="Per-person permissions" width="1280" height="800" loading="lazy"><span><i>17</i>Per-person permissions</span></button><button class="tile" type="button" data-i="17" data-src="shots/erp-18-positions.webp" data-title="Positions"><img src="shots/erp-18-positions.webp" alt="Positions" width="1280" height="800" loading="lazy"><span><i>18</i>Positions</span></button><button class="tile" type="button" data-i="18" data-src="shots/erp-19-production-stages.webp" data-title="Production stages"><img src="shots/erp-19-production-stages.webp" alt="Production stages" width="1280" height="800" loading="lazy"><span><i>19</i>Production stages</span></button><button class="tile" type="button" data-i="19" data-src="shots/erp-20-company-settings.webp" data-title="Company settings"><img src="shots/erp-20-company-settings.webp" alt="Company settings" width="1280" height="800" loading="lazy"><span><i>20</i>Company settings</span></button><button class="tile" type="button" data-i="20" data-src="shots/erp-21-people.webp" data-title="People"><img src="shots/erp-21-people.webp" alt="People" width="1440" height="900" loading="lazy"><span><i>21</i>People</span></button><button class="tile" type="button" data-i="21" data-src="shots/erp-22-leads-sync.webp" data-title="Leads synced from the CRM"><img src="shots/erp-22-leads-sync.webp" alt="Leads synced from the CRM" width="1440" height="900" loading="lazy"><span><i>22</i>Leads synced from the CRM</span></button><button class="tile" type="button" data-i="22" data-src="shots/erp-23-lead-convert.webp" data-title="Convert a lead to a customer"><img src="shots/erp-23-lead-convert.webp" alt="Convert a lead to a customer" width="1440" height="900" loading="lazy"><span><i>23</i>Convert a lead to a customer</span></button><button class="tile" type="button" data-i="23" data-src="shots/erp-24-sync-log.webp" data-title="Sync log"><img src="shots/erp-24-sync-log.webp" alt="Sync log" width="1440" height="900" loading="lazy"><span><i>24</i>Sync log</span></button><button class="tile" type="button" data-i="24" data-src="shots/erp-25-erasure.webp" data-title="Personal data erasure"><img src="shots/erp-25-erasure.webp" alt="Personal data erasure" width="1440" height="900" loading="lazy"><span><i>25</i>Personal data erasure</span></button><button class="tile" type="button" data-i="25" data-src="shots/erp-26-report-wip.webp" data-title="Report: work in progress"><img src="shots/erp-26-report-wip.webp" alt="Report: work in progress" width="1440" height="900" loading="lazy"><span><i>26</i>Report: work in progress</span></button><button class="tile" type="button" data-i="26" data-src="shots/erp-27-report-productivity.webp" data-title="Report: productivity"><img src="shots/erp-27-report-productivity.webp" alt="Report: productivity" width="1440" height="900" loading="lazy"><span><i>27</i>Report: productivity</span></button><button class="tile" type="button" data-i="27" data-src="shots/erp-28-sign-in.webp" data-title="Sign-in"><img src="shots/erp-28-sign-in.webp" alt="Sign-in" width="1440" height="900" loading="lazy"><span><i>28</i>Sign-in</span></button><button class="tile" type="button" data-i="28" data-src="shots/erp-29-arabic.webp" data-title="Arabic, right to left"><img src="shots/erp-29-arabic.webp" alt="Arabic, right to left" width="1280" height="800" loading="lazy"><span><i>29</i>Arabic, right to left</span></button></div>
   </div>
 </section>
 
@@ -595,12 +625,14 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
     <a href="https://www.linkedin.com/in/ali-gamal-b39195193">linkedin.com/in/ali-gamal-b39195193</a>
     <a href="https://github.com/aligamall">github.com/aligamall</a>
   </p>
-  <p class="fine">Both systems are private software owned by my employer. This page describes my work on them and shows no source code, customer data or screenshots. Figures are taken from the repositories as of December 2026.</p>
+  <p class="fine">Both systems are private software owned by my employer. This page describes my work on them and shows no source code or customer data; every screenshot uses demo data. Figures are taken from the repositories as of December 2026.</p>
 </footer>
 
 <div class="lightbox" id="lightbox" hidden>
   <button class="btn" type="button" id="lb-close">Close</button>
-  <div><img id="lb-img" src="" alt=""><p id="lb-cap"></p></div>
+  <button class="nav" type="button" id="lb-prev" aria-label="Previous screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="frame"><img id="lb-img" src="" alt=""><p id="lb-cap"></p></div>
+  <button class="nav" type="button" id="lb-next" aria-label="Next screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 
 <script>
@@ -697,7 +729,7 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
   /* ---------- Project carousel ---------- */
   const slides = $('slides');
   const cards = [...slides.querySelectorAll('.slide')];
-  const tabs = [...document.querySelectorAll('.tab')];
+  const tabs = [...document.querySelectorAll('.tab[data-go]')];
   const prev = $('prev'), next = $('next');
   let at = 0;
   const go = (i) => {
@@ -720,29 +752,42 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
   });
   mark();
 
-  /* ---------- Screenshot galleries ---------- */
-  const lb = $('lightbox'), lbImg = $('lb-img'), lbCap = $('lb-cap');
-  let lastFocus = null;
-  const closeLb = () => { lb.hidden = true; if (lastFocus) lastFocus.focus({ preventScroll: true }); };
-  lb.addEventListener('click', closeLb);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+  /* ---------- Lightbox (shared by the cards and the screens grid) ---------- */
+  const lb = $('lightbox'), lbImg = $('lb-img'), lbCap = $('lb-cap'), lbPrev = $('lb-prev'), lbNext = $('lb-next');
+  let lbList = [], lbAt = 0, lastFocus = null;
+  const lbShow = () => {
+    const it = lbList[lbAt];
+    lbImg.src = it.src; lbImg.alt = it.title;
+    lbCap.textContent = lbList.length > 1 ? it.title + '  ·  ' + (lbAt + 1) + ' / ' + lbList.length : it.title;
+    lbPrev.hidden = lbNext.hidden = lbList.length < 2;
+  };
+  const lbOpen = (list, at, from) => { lbList = list; lbAt = at; lastFocus = from; lbShow(); lb.hidden = false; $('lb-close').focus({ preventScroll: true }); };
+  const lbClose = () => { lb.hidden = true; if (lastFocus) lastFocus.focus({ preventScroll: true }); };
+  const lbStep = (d) => { lbAt = (lbAt + d + lbList.length) % lbList.length; lbShow(); };
+  lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lb-close') lbClose(); });
+  lbPrev.addEventListener('click', () => lbStep(-1));
+  lbNext.addEventListener('click', () => lbStep(1));
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') lbClose();
+    if (e.key === 'ArrowRight') lbStep(1);
+    if (e.key === 'ArrowLeft') lbStep(-1);
+  });
+
+  /* ---------- Card galleries ---------- */
   document.querySelectorAll('[data-shots]').forEach((box) => {
     const main = box.querySelector('.shot'), img = main.querySelector('img'), title = box.querySelector('[data-shot-title]');
     const thumbs = [...box.querySelectorAll('.thumbs button')];
+    const list = thumbs.map((t) => ({ src: t.dataset.src, title: t.dataset.title }));
     let cur = 0, touched = false;
     const pick = (i) => {
       cur = i;
-      const t = thumbs[i];
       thumbs.forEach((b, k) => b.classList.toggle('on', k === i));
       img.classList.add('swap');
-      setTimeout(() => { img.src = t.dataset.src; img.alt = t.dataset.alt; title.textContent = t.dataset.title; img.classList.remove('swap'); }, calm ? 0 : 200);
+      setTimeout(() => { img.src = list[i].src; img.alt = list[i].title; title.textContent = list[i].title; img.classList.remove('swap'); }, calm ? 0 : 200);
     };
     thumbs.forEach((t, i) => t.addEventListener('click', () => { touched = true; pick(i); }));
-    main.addEventListener('click', () => {
-      touched = true; lastFocus = main;
-      lbImg.src = thumbs[cur].dataset.src; lbImg.alt = thumbs[cur].dataset.alt; lbCap.textContent = thumbs[cur].dataset.title;
-      lb.hidden = false; $('lb-close').focus({ preventScroll: true });
-    });
+    main.addEventListener('click', () => { touched = true; lbOpen(list, cur, main); });
     box.addEventListener('pointerenter', () => { box.dataset.hold = '1'; });
     box.addEventListener('pointerleave', () => { delete box.dataset.hold; });
     if (!calm) setInterval(() => {
@@ -750,6 +795,19 @@ h2 { font-weight: 800; font-size: clamp(30px, 4vw, 50px); line-height: 1; letter
       const onScreen = r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0;
       if (!touched && !box.dataset.hold && onScreen && lb.hidden && !document.hidden) pick((cur + 1) % thumbs.length);
     }, 4200);
+  });
+
+  /* ---------- Every-screen grid ---------- */
+  const setTabs = [...document.querySelectorAll('[data-set]')];
+  const grids = [...document.querySelectorAll('[data-grid]')];
+  setTabs.forEach((t) => t.addEventListener('click', () => {
+    setTabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    grids.forEach((g) => { g.hidden = g.dataset.grid !== t.dataset.set; });
+  }));
+  grids.forEach((g) => {
+    const tilesEl = [...g.querySelectorAll('.tile')];
+    const list = tilesEl.map((t) => ({ src: t.dataset.src, title: t.dataset.title }));
+    tilesEl.forEach((t, i) => t.addEventListener('click', () => lbOpen(list, i, t)));
   });
 
   /* ---------- Card flip ---------- */
